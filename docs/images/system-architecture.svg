@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="688" viewBox="0 0 1160 688" role="img" aria-labelledby="title description">
+  <title id="title">ISBAR VR interaction architecture</title>
+  <desc id="description">Quest gaze and microphone feed Unity orchestration, then Groq transcription, local validation, Groq conversation, Speechify synthesis, and Unity avatar playback. Invalid speech returns to idle. Startup greeting bypasses the microphone and goes directly to the LLM.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#466278"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#162c3c}.title{font-size:35px;font-weight:700}.sub{font-size:16px;fill:#496177}.head{font-size:18px;font-weight:700}.detail{font-size:14px;fill:#38556b}.tag{font-size:12px;font-weight:700;fill:#38556b}.wire{stroke:#466278;stroke-width:2;fill:none;marker-end:url(#arrow)}.alt{stroke-dasharray:6 5}.unit{fill:#fff;stroke:#a8bcc8}.service{fill:#eef3ff;stroke:#9aafd8}.output{fill:#eaf7f1;stroke:#90baa7}
+    </style>
+  </defs>
+  <rect width="1160" height="688" fill="#f3f7fa"/>
+  <text x="54" y="58" class="title">ISBAR VR | Voice interaction architecture</text>
+  <text x="55" y="87" class="sub">SampleScene · Meta Quest 3, Unity and cloud speech services</text>
+  <rect x="36" y="115" width="1088" height="174" rx="8" fill="#e5eef4"/>
+  <text x="55" y="145" class="tag">QUEST INPUT + UNITY ORCHESTRATION</text>
+  <rect class="unit" x="55" y="166" width="262" height="91" rx="8"/>
+  <text x="72" y="195" class="head">XR Main Camera</text>
+  <text x="72" y="220" class="detail">Head direction → doctor collider</text>
+  <text x="72" y="241" class="detail">XR Origin floor tracking</text>
+  <path class="wire" d="M317 211H367"/>
+  <rect class="unit" x="367" y="166" width="370" height="91" rx="8"/>
+  <text x="384" y="195" class="head">AI_Orchestrator</text>
+  <text x="384" y="220" class="detail">Idle → 3 s dwell → 1 s ready cue</text>
+  <text x="384" y="241" class="detail">State gates, indicators and recovery</text>
+  <path class="wire" d="M737 211H787"/>
+  <rect class="unit" x="787" y="166" width="318" height="91" rx="8"/>
+  <text x="804" y="195" class="head">Microphone + AI_WAV</text>
+  <text x="804" y="220" class="detail">Unity capture; 8 s automatic stop</text>
+  <text x="804" y="241" class="detail">Encode the recording as WAV</text>
+  <path class="wire" d="M946 257V340"/>
+  <rect class="service" x="787" y="340" width="318" height="99" rx="8"/>
+  <text x="804" y="370" class="head">Groq · Whisper Large v3</text>
+  <text x="804" y="397" class="detail">STT_Groq_OpenAI submits WAV</text>
+  <text x="804" y="418" class="detail">Returns a transcript</text>
+  <path class="wire" d="M787 390H737"/>
+  <rect class="unit" x="367" y="340" width="370" height="99" rx="8"/>
+  <text x="384" y="370" class="head">AI_STT_Text_Filter</text>
+  <text x="384" y="397" class="detail">Rejects empty / short / silence artifacts</text>
+  <text x="384" y="418" class="detail">Passes valid speech to the orchestrator</text>
+  <path class="wire alt" d="M552 340V257"/>
+  <text x="566" y="320" class="detail">No speech → idle</text>
+  <path class="wire" d="M367 390H317"/>
+  <rect class="service" x="55" y="340" width="262" height="99" rx="8"/>
+  <text x="72" y="370" class="head">Groq · Llama 3.3 70B</text>
+  <text x="72" y="397" class="detail">LLM_Groq sends ISBAR prompt</text>
+  <text x="72" y="418" class="detail">Returns the doctor's reply</text>
+  <path class="wire alt" d="M404 257V306H186V340"/>
+  <text x="63" y="298" class="detail">Startup: START_HANDOVER</text>
+  <path class="wire" d="M186 439V510"/>
+  <rect class="service" x="55" y="510" width="400" height="98" rx="8"/>
+  <text x="72" y="540" class="head">Speechify · Simba</text>
+  <text x="72" y="566" class="detail">TTS_SF_Simba submits the reply text</text>
+  <text x="72" y="587" class="detail">Audio returned and decoded into a Unity clip</text>
+  <path class="wire" d="M455 559H529"/>
+  <rect class="output" x="529" y="510" width="576" height="98" rx="8"/>
+  <text x="547" y="540" class="head">Doctor response in Unity</text>
+  <text x="547" y="566" class="detail">AudioSource playback · BotSpeechBubble · LipSyncController</text>
+  <text x="547" y="587" class="detail">Indicators hide during playback; conversation returns to idle</text>
+  <text x="55" y="652" class="sub">Cloud calls use configured provider credentials. Startup and no-speech paths are dashed.</text>
+</svg>
